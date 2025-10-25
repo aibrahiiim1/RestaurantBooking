@@ -8,5 +8,10 @@
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
         public int CuisineId { get; set; } // Total number of seats available
+
+
+        // Navigation property
+
+        public Cuisine Cuisine { get; set; }
     }
 }

@@ -9,5 +9,7 @@
         public int RestaurantId { get; set; }
 
 
+        // Navigation property
+        public Restaurant Restaurant { get; set; }
     }
 }

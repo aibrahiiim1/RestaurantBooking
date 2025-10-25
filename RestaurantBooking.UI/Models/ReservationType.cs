@@ -1,8 +1,8 @@
 ﻿namespace RestaurantBooking.UI.Models
 {
-    public class BookingType
+    public class ReservationType
     {
         public int Id { get; set; }
-        public string Type { get; set; } = string.Empty;
+        public string Type { get; set; }
     }
 }

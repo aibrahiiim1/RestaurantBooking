@@ -8,5 +8,8 @@
         public DateTime EventStartDate { get; set; }
         public DateTime EventEndDate { get; set; }
         public int RestaurantId { get; set; }
+
+        // Navigation property
+        public Restaurant Restaurant { get; set; }
     }
 }

@@ -8,5 +8,8 @@
         public TimeOnly CloseAt { get; set; }     // Closing time
         public DateTime BlackoutDate { get; set; } // Specific date when the restaurant is closed
         public int RestaurantId { get; set; }     // Foreign key to the Restaurant
+
+        // Navigation property
+        public Restaurant Restaurant { get; set; }
     }
 }
