@@ -6,8 +6,10 @@ namespace RestaurantBooking.UI.Models
     {
         public int Id { get; set; }
         public int CustomerId { get; set; }
-        public string Allergy { get; set; }
-        public string Note { get; set; } = string.Empty;
+        [MaxLength(80)]
+        public string? Allergy { get; set; }
+        [MaxLength(1000)]
+        public string? Note { get; set; } = string.Empty;
 
         // Navigation property
         public Customer Customer { get; set; }
