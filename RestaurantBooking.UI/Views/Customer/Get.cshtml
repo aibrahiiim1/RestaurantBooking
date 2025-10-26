@@ -1,0 +1,32 @@
+﻿@using RestaurantBooking.UI.Models
+@model IEnumerable<Customer>
+
+<h1>Customers</h1>
+
+<a>Add a Customer</a>
+<table>
+    <tr>
+        <td>Customer ID</td>
+        <td>First Name</td>
+        <td>Last Name</td>
+        <td>Email</td>
+        <td>Mobile</td>
+        <td>Is Active?</td>
+        <td>Role ID</td>
+    </tr>
+
+    <tbody>
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.Id</td>
+                <td>@customer.FirstName</td>
+                <td>@customer.LastName</td>
+                <td>@customer.Email</td>
+                <td>@customer.PhoneNumber</td>
+                <td>@customer.IsActive</td>
+                <td>@customer.RoleId</td>
+            </tr>
+        }
+    </tbody>
+</table>

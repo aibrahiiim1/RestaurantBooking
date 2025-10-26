@@ -1,0 +1,22 @@
+﻿@using RestaurantBooking.UI.Models
+@model IEnumerable<Cuisine>
+
+<h1>Cuisine</h1>
+
+<a asp-action="Create" class="btn btn-primary">Add a Cuisine</a>
+<table>
+    <tr>
+        <td>Cuisine ID</td>
+        <td>Cuisine Name</td>
+    </tr>
+
+    <tbody>
+        @foreach(var cuisine in Model)
+        {
+            <tr>
+                <td>@cuisine.Id</td>
+                <td>@cuisine.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
