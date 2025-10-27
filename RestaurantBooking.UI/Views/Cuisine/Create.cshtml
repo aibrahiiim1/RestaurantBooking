@@ -1,11 +1,11 @@
-﻿@using RestaurantBooking.UI.Models
-@model Cuisine
+﻿@using RestaurantBooking.UI.Models.DTO;
+@model CuisineAddDto
 
 <h1>Create a Cuisine</h1>
 
 <form asp-action="Create" method="post">
 
-    <input type="hidden" asp-for="Id" />
+
     <label asp-for="Name">Cuisine Name</label>
     <input asp-for="Name" class="form-control" />
 

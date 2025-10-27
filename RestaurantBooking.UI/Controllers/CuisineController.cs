@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using RestaurantBooking.UI.Data;
 using RestaurantBooking.UI.Models;
+using RestaurantBooking.UI.Models.DTO;
 using System.Globalization;
 using System.Threading.Tasks;
 
@@ -41,28 +42,33 @@ namespace RestaurantBooking.UI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(Cuisine model)
+        public async Task<IActionResult> Create(CuisineAddDto Dto)
         {
 
+            // ModelState.Remove("Id");        to ignore Id validation
+
             if (!ModelState.IsValid)
-                return View(model);
+                return View(Dto);
 
 
-            if (await _context.Cuisines.AnyAsync(c => c.Name.ToLower() == (model.Name ?? string.Empty).Trim().ToLower()))
+            if (await _context.Cuisines.AnyAsync(c => c.Name.ToLower() == (Dto.Name ?? string.Empty).Trim().ToLower()))
             {
                 ModelState.AddModelError("Name", "This cuisine already exists");
-                return View(model);
+                return View(Dto);
             }
 
-            var trimmedName = model.Name.Trim();
+            var trimmedName = Dto.Name.Trim();
 
-            model.Name = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(trimmedName.ToLower());
+            Dto.Name = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(trimmedName.ToLower());
             
-
-            _context.Cuisines.Add(model);
+            var DtoModel=new Cuisine
+            {
+                Name = Dto.Name
+            };
+            _context.Cuisines.Add(DtoModel);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Get));
         }
     }
 }
