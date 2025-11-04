@@ -123,6 +123,7 @@ namespace RestaurantBooking.UI.Controllers
             return View(cuisine);
         }
 
+        //ERROR
         [HttpPost]
         public async Task<IActionResult> DeleteConfirmed(int Id)
         {
