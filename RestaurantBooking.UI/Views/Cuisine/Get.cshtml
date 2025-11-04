@@ -8,6 +8,7 @@
     <tr>
         <td>Cuisine ID</td>
         <td>Cuisine Name</td>
+        <td>Edit</td>
     </tr>
 
     <tbody>
@@ -16,6 +17,8 @@
             <tr>
                 <td>@cuisine.Id</td>
                 <td>@cuisine.Name</td>
+                <td><a asp-action="Update" asp-route-Id="@cuisine.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-Id="@cuisine.Id">Delete</a></td>
             </tr>
         }
     </tbody>

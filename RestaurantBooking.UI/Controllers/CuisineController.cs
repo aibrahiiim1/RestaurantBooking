@@ -57,7 +57,7 @@ namespace RestaurantBooking.UI.Controllers
                 return View(Dto);
             }
 
-            var trimmedName = Dto.Name.Trim();
+            string trimmedName = Dto.Name.Trim();
 
             Dto.Name = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(trimmedName.ToLower());
             
@@ -70,5 +70,74 @@ namespace RestaurantBooking.UI.Controllers
 
             return RedirectToAction(nameof(Get));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Update(int id)
+        {
+            if (id <= 0)
+                return BadRequest();
+
+            var cuisine = await _context.Cuisines.FindAsync(id);
+
+            if(cuisine == null)
+                return NotFound();
+
+            return View(cuisine);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Update(Cuisine c)
+        {
+
+            if (!ModelState.IsValid)
+                return View(c);
+
+
+
+
+            if(c != null && c.Id > 0)
+            {
+                string trimmedName = c.Name.Trim();
+
+                c.Name = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(trimmedName.ToLower());
+
+                _context.Update(c);
+                await _context.SaveChangesAsync();
+            }
+
+
+            return RedirectToAction("Get");
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int Id)
+        {
+            if(Id <= 0)
+                return BadRequest();
+
+            var cuisine = await _context.Cuisines.FindAsync(Id);
+            if(cuisine == null)
+                return NotFound();
+
+
+            return View(cuisine);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmed(int Id)
+        {
+            
+            var cuisine = await _context.Cuisines.FindAsync(Id);
+            if(cuisine == null)
+                return NotFound();
+                
+            _context.Cuisines.Remove(cuisine);
+           _context.SaveChangesAsync();
+            
+
+            return RedirectToAction("Get");
+        }
+
+
     }
 }
