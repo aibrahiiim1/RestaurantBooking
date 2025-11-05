@@ -21,12 +21,12 @@ namespace RestaurantBooking.UI.Models
         [MaxLength(30)]
         public string PhoneNumber { get; set; }
         public bool IsActive { get; set; }
-        public int RoleId { get; set; }
+        public int? RoleId { get; set; }
 
         // Navigation property
-        public Role Role { get; set; }
+        public Role? Role { get; set; }
 
-        public ICollection<Reservation> Reservations { get; set; }
+        public ICollection<Reservation>? Reservations { get; set; }
 
 
     }
