@@ -1,0 +1,14 @@
+﻿@using RestaurantBooking.UI.Models;
+@model Customer
+
+<h1>Delete a Customer</h1>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input hidden asp-for="Id" class="form-control" />
+
+
+    <label asp-for="FirstName">Customer Name</label>
+    <input asp-for="FirstName" class="form-control" />
+
+    <button type="submit" class="btn btn-primary">Delete</button>
+</form>

@@ -44,14 +44,18 @@ namespace RestaurantBooking.UI.Controllers
         
             customerInfo.Email = (customerInfo.Email ?? string.Empty).Trim().ToLower();
 
+            customerInfo.PhoneNumber = (customerInfo.PhoneNumber ?? string.Empty).Trim();
+
+            // May need a different logic
             customerInfo.IsActive = true;
+
             customerInfo.RoleId = 1;
 
             return customerInfo;
         }
 
 
-        // Error - ModelState.IsValid is returning true
+        
         [HttpPost]
         public async Task<IActionResult> Create(Customer model)
         {
@@ -60,7 +64,7 @@ namespace RestaurantBooking.UI.Controllers
             {
                 return View(model);
             }
-                
+            
 
             if(await _context.Customers.AnyAsync(c => c.Email.ToLower() == (model.Email ?? string.Empty).ToLower().Trim()))
             {
@@ -73,6 +77,69 @@ namespace RestaurantBooking.UI.Controllers
             await _context.AddAsync(model);
             await _context.SaveChangesAsync();
 
+
+            return RedirectToAction("Get");
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> Update(int ID)
+        {
+            if(ID <= 0)
+                return BadRequest();
+
+            var customer = await _context.Customers.FirstOrDefaultAsync(c => c.Id == ID);
+
+            if (customer == null) 
+                return NotFound();
+
+
+            return View(customer);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Update(Customer model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+
+            if(model != null && model.Id > 0)
+            {
+                model = PrepareCustomerData(model);
+                _context.Update(model);
+            }
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction("Get");
+        }
+
+
+
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int ID)
+        {
+            if (ID <= 0)
+                return BadRequest();
+
+            var customer = await _context.Customers.FirstOrDefaultAsync(c => c.Id == ID);
+
+            return customer == null ? NotFound() : View(customer);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> DeleteConfirmed(int ID)
+        {
+            var customer = _context.Customers.FirstOrDefault(c => c.Id == ID);
+
+            if (customer == null) NotFound(); 
+            
+            _context.Customers.Remove(customer);
+            await _context.SaveChangesAsync();
 
             return RedirectToAction("Get");
         }

@@ -13,6 +13,7 @@
         <td>Mobile</td>
         <td>Is Active?</td>
         <td>Role ID</td>
+        <td>Edit</td>
     </tr>
 
     <tbody>
@@ -26,6 +27,8 @@
                 <td>@customer.PhoneNumber</td>
                 <td>@customer.IsActive</td>
                 <td>@customer.RoleId</td>
+                <td><a asp-action="Update" asp-route-ID="@customer.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID = "@customer.Id">Delete</a></td>
             </tr>
         }
     </tbody>
