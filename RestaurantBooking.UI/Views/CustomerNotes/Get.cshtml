@@ -1,0 +1,34 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<CustomerNote>
+
+<h1>Customer Notes</h1>
+
+<a asp-action="Create" class="btn btn-primary">Add a Note</a>
+<table>
+    <tr>
+        <td>Note ID</td>
+        <td>Customer ID</td>
+        <td>Allergy</td>
+        <td>Note</td>
+        <td>Cmr First Name</td>
+        <td>Cmr Last Name</td>
+        <td>Edit</td>
+    </tr>
+
+    <tbody>
+        @foreach (var Note in Model)
+        {
+            <tr>
+                <td>@Note.Id</td>
+                <td>@Note.CustomerId</td>
+                <td>@Note.Allergy</td>
+                <td>@Note.Note</td>
+                <td>@Note.Customer.FirstName </td>
+                <td>@Note.Customer.LastName </td>
+                <td><a>Edit</a></td>
+                <td><a asp-action="Update" asp-route-ID="@Note.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@Note.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

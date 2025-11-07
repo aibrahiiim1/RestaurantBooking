@@ -4,6 +4,7 @@ namespace RestaurantBooking.UI.Models
 {
     public class CustomerNote
     {
+        // We may need to add date and time of the note
         public int Id { get; set; }
         public int CustomerId { get; set; }
         [MaxLength(80)]
