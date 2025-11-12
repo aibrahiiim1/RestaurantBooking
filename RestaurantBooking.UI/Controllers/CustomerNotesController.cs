@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using RestaurantBooking.UI.Data;
 using RestaurantBooking.UI.Models;
+using System.Globalization;
 
 namespace RestaurantBooking.UI.Controllers
 {
@@ -22,7 +23,7 @@ namespace RestaurantBooking.UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            var notes = await _context.CustomerNotes.OrderBy(c => c.Customer).ToListAsync();
+            var notes = await _context.CustomerNotes.Include(cn => cn.Customer).OrderBy(c => c.Customer.FirstName).ToListAsync();
 
             return View(notes);
         }
@@ -36,21 +37,33 @@ namespace RestaurantBooking.UI.Controllers
         [HttpPost]
         public async Task <IActionResult> Create(CustomerNote model)
         {
-            model.Allergy = model.Allergy?.Trim();
-            model.Note = model.Note?.Trim();
 
-            //if (!ModelState.IsValid) 
+            //if (!ModelState.IsValid)
             //    return View(model);
 
+            string customerEmail = (model.Customer?.Email ?? string.Empty).Trim().ToLower();
 
-            if(! await _context.Customers.AnyAsync(c => c.Email == model.Customer.Email))
+            if(string.IsNullOrEmpty(customerEmail))
             {
-                ModelState.AddModelError("Error", "Customer with this email does not exist.");
+                ModelState.AddModelError("Customer.Email", "Customer email is required.");
                 return View(model);
             }
 
-            //Customer property is not null in the model
+
+            var customer = await _context.Customers.FirstOrDefaultAsync(c => c.Email.ToLower() == customerEmail);
+
+            if (customer == null)
+            {
+                ModelState.AddModelError("Customer.Email", "Customer with this email does not exist.");
+                return View(model);
+            }
+
+            model.CustomerId = customer.Id;
+
             model.Customer = null;
+
+            model.Allergy = CultureInfo.CurrentCulture.TextInfo.ToTitleCase(model.Allergy ?? string.Empty).Trim();
+            model.Note = model.Note?.Trim();
 
             _context.CustomerNotes.Add(model);
             await _context.SaveChangesAsync();
