@@ -8,10 +8,10 @@ namespace RestaurantBooking.UI.Controllers
     {
 
 
-        private readonly RestaurantBookingData _Context;
-        public LogController(RestaurantBookingData Context) 
+        private readonly RestaurantBookingData _context;
+        public LogController(RestaurantBookingData context) 
         {
-            _Context = Context;
+            _context = context;
         }
         public IActionResult Index()
         {
@@ -20,7 +20,7 @@ namespace RestaurantBooking.UI.Controllers
         [HttpGet]
         public async Task<IActionResult> Get() 
         {
-            var model = await _Context.Logs.OrderBy(c => c.CreatedTime).ToListAsync();
+            var model = await _context.Logs.OrderByDescending(c => c.CreatedTime).ToListAsync();
             
             return View(model);
         }

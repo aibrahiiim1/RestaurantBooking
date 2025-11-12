@@ -1,0 +1,37 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<OpeningTime>;
+
+<h1>Opening Times</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add Time</a>
+<table>
+    <tr>
+        <td>Opening Time ID</td>
+        <td>Day Of The Week</td>
+        <td>Opens Time</td>
+        <td>Close Time</td>
+        <td>Is Closed</td>
+        <td>Restaurant ID</td>
+        <td>Restaurant</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var OpeningTime in Model)
+        {
+            <tr>
+                <td>@OpeningTime.Id</td>
+                <td>@OpeningTime.DayOfWeek</td>
+                <td>@OpeningTime.OpenAt</td>
+                <td>@OpeningTime.CloseAt</td>
+                <td>@OpeningTime.IsClosed</td>
+                <td>@OpeningTime.RestaurantId</td>
+                <td>@OpeningTime.Restaurant</td>
+                <td><a asp-action="Update" asp-route-ID="@OpeningTime.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@OpeningTime.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
