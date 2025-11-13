@@ -1,0 +1,41 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<RestaurantReview>;
+
+<h1>Restaurant Reviews</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a Review</a>
+<table>
+    <tr>
+        <td>Review ID</td>
+        <td>Title</td>
+        <td>Description</td>
+        <td>Rating</td>
+        <td>Date</td>
+        <td>Restaurant ID</td>
+        <td>Restaurant</td>
+        <td>Customer ID</td>
+        <td>Customer</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var RestaurantReview in Model)
+        {
+            <tr>
+                <td>@RestaurantReview.Id</td>
+                <td>@RestaurantReview.Title</td>
+                <td>@RestaurantReview.Description</td>
+                <td>@RestaurantReview.Rating</td>
+                <td>@RestaurantReview.ReviewDate</td>
+                <td>@RestaurantReview.RestaurantId</td>
+                <td>@RestaurantReview.Restaurant.Name</td>
+                <td>@RestaurantReview.CustomerId</td>
+                <td>@RestaurantReview.Customer.FirstName</td>
+                <td><a asp-action="Update" asp-route-ID="@RestaurantReview.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@RestaurantReview.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

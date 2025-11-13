@@ -1,0 +1,35 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<Table>;
+
+<h1>Tables</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a Table</a>
+<table>
+    <tr>
+        <td>Table ID</td>
+        <td>Number</td>
+        <td>Seating Capacity</td>
+        <td>Restaurant ID</td>
+        <td>Restaurant</td>
+        <td>Is Available</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var Table in Model)
+        {
+            <tr>
+                <td>@Table.Id</td>
+                <td>@Table.TableNumber</td>
+                <td>@Table.SeatingCapacity</td>
+                <td>@Table.RestaurantId</td>
+                <td>@Table.Restaurant.Name</td>
+                <td>@Table.IsAvailable</td>
+                <td><a asp-action="Update" asp-route-ID="@Table.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@Table.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,27 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<ReservationType>;
+
+<h1>ReservationTypes</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a ReservationType</a>
+<table>
+    <tr>
+        <td>Reservation Type ID</td>
+        <td>Type</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var ReservationType in Model)
+        {
+            <tr>
+                <td>@ReservationType.Id</td>
+                <td>@ReservationType.Type</td>
+                <td><a asp-action="Update" asp-route-ID="@ReservationType.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@ReservationType.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,41 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<User>;
+
+<h1>Users</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a User</a>
+<table>
+    <tr>
+        <td>User ID</td>
+        <td>Username</td>
+        <td>Password</td>
+        <td>Email</td>
+        <td>FullName</td>
+        <td>Restaurant ID</td>
+        <td>Restaurant</td>
+        <td>Role ID</td>
+        <td>Role</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var User in Model)
+        {
+            <tr>
+                <td>@User.Id</td>
+                <td>@User.Username</td>
+                <td>@User.PasswordHash</td>
+                <td>@User.Email</td>
+                <td>@User.FullName</td>
+                <td>@User.RestaurantId</td>
+                <td>@User.Restaurant.Name</td>
+                <td>@User.RoleId</td>
+                <td>@User.Role.RoleName</td>
+                <td><a asp-action="Update" asp-route-ID="@User.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@User.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,27 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<Role>;
+
+<h1>Roles</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a Role</a>
+<table>
+    <tr>
+        <td>Role ID</td>
+        <td>Name</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var Role in Model)
+        {
+            <tr>
+                <td>@Role.Id</td>
+                <td>@Role.RoleName</td>
+                <td><a asp-action="Update" asp-route-ID="@Role.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@Role.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

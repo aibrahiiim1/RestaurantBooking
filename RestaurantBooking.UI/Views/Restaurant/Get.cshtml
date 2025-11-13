@@ -1,0 +1,51 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<Restaurant>;
+
+<h1>Restaurants</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a Restaurant</a>
+<table>
+    <tr>
+        <td>Resturant ID</td>
+        <td>Name</td>
+        <td>Address Line 1</td>
+        <td>Address Line 2</td>
+        <td>City</td>
+        <td>Postal Code</td>
+        <td>Country</td>
+        <td>Phone Number</td>
+        <td>Email</td>
+        <td>Cuisine ID</td>
+        <td>Cuisine</td>
+        <td>Tables</td>
+        <td>OpeningTimes</td>
+        <td>Attachments</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var Restaurant in Model)
+        {
+            <tr>
+                <td>@Restaurant.Id</td>
+                <td>@Restaurant.Name</td>
+                <td>@Restaurant.AddressLine1</td>
+                <td>@Restaurant.AddressLine2</td>
+                <td>@Restaurant.City</td>
+                <td>@Restaurant.PostalCode</td>
+                <td>@Restaurant.Country</td>
+                <td>@Restaurant.PhoneNumber</td>
+                <td>@Restaurant.Email</td>
+                <td>@Restaurant.CuisineId</td>
+                <td>@Restaurant.Cuisine.Name</td>
+                <td>@Restaurant.Tables</td>
+                <td>@Restaurant.OpeningTimes</td>
+                <td>@Restaurant.Attachments</td>
+                <td><a asp-action="Update" asp-route-ID="@Restaurant.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@Restaurant.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

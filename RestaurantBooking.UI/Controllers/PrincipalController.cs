@@ -15,6 +15,7 @@ namespace RestaurantBooking.UI.Controllers
         {
             return View();
         }
+        [HttpGet]
         public async Task<IActionResult> Get() {
             var model = await _context.Principals.OrderBy(c => c.Type).ToListAsync();
             return View(model);

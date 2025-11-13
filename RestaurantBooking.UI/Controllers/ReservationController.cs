@@ -16,6 +16,7 @@ namespace RestaurantBooking.UI.Controllers
         {
             return View();
         }
+        [HttpGet]
         public async Task<IActionResult> Get()
         {
             var model = await _context.Reservations.OrderByDescending(c => c.StartTime).ToListAsync();

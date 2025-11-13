@@ -1,0 +1,37 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<SpecialEvent>;
+
+<h1>Special Events</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a SpecialEvent</a>
+<table>
+    <tr>
+        <td>Event ID</td>
+        <td>Name</td>
+        <td>Description</td>
+        <td>Start Date</td>
+        <td>End Date</td>
+        <td>Restaurant ID</td>
+        <td>Restaurant</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var SpecialEvent in Model)
+        {
+            <tr>
+                <td>@SpecialEvent.Id</td>
+                <td>@SpecialEvent.EventName</td>
+                <td>@SpecialEvent.Description</td>
+                <td>@SpecialEvent.EventStartDate</td>
+                <td>@SpecialEvent.EventEndDate</td>
+                <td>@SpecialEvent.RestaurantId</td>
+                <td>@SpecialEvent.Restaurant.Name</td>
+                <td><a asp-action="Update" asp-route-ID="@SpecialEvent.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@SpecialEvent.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
