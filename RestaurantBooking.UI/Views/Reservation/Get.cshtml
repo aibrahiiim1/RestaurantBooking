@@ -1,0 +1,61 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<Reservation>;
+
+<h1>Reservations</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a Reservation</a>
+<table>
+    <tr>
+        <td>Reservation ID</td>
+        <td>Customer ID</td>
+        <td>Customer</td>
+        <td>Start Time</td>
+        <td>End Time</td>
+        <td>Number Of Guests</td>
+        <td>Cancel Reason</td>
+        <td>Status Id</td>
+        <td>Reservation Type ID</td>
+        <td>ReservationType</td>
+        <td>Reservation Note</td>
+        <td>Promotions ID</td>
+        <td>Created Time</td>
+        <td>Created By Principal ID</td>
+        <td>Created By Principal</td>
+        <td>Updated Time</td>
+        <td>Table ID</td>
+        <td>Table</td>
+        <td>Promotion</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var Reservation in Model)
+        {
+            <tr>
+                <td>@Reservation.Id</td>
+                <td>@Reservation.CustomerId</td>
+                <td>@Reservation.Customer.FirstName</td>
+                <td>@Reservation.StartTime</td>
+                <td>@Reservation.EndTime</td>
+                <td>@Reservation.NumberOfGuests</td>
+                <td>@Reservation.CancelReason</td>
+                <td>@Reservation.StatusId</td>
+                <td>@Reservation.ReservationTypeId</td>
+                <td>@Reservation.ReservationType</td>
+                <td>@Reservation.ReservationNote</td>
+                <td>@Reservation.PromotionsId</td>
+                <td>@Reservation.CreatedTime</td>
+                <td>@Reservation.CreatedByPrincipalId</td>
+                <td>@Reservation.CreatedByPrincipal.Type</td>
+                <td>@Reservation.UpdatedTime</td>
+                <td>@Reservation.TableId</td>
+                <td>@Reservation.Table</td>
+                <td>@Reservation.Promotion.Title</td>
+                <td><a asp-action="Update" asp-route-ID="@Reservation.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@Reservation.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

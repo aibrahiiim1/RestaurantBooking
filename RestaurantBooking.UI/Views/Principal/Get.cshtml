@@ -1,0 +1,35 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<Principal>;
+
+<h1>Principals</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a Principal</a>
+<table>
+    <tr>
+        <td>Principal ID</td>
+        <td>Type</td>
+        <td>Customer ID</td>
+        <td>User ID</td>
+        <td>Customer</td>
+        <td>User</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var Principal in Model)
+        {
+            <tr>
+                <td>@Principal.Id</td>
+                <td>@Principal.Type</td>
+                <td>@Principal.CustomerId</td>
+                <td>@Principal.UserId</td>
+                <td>@Principal.Customer.FirstName</td>
+                <td>@Principal.User.FullName</td>
+                <td><a asp-action="Update" asp-route-ID="@Principal.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@Principal.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,35 @@
+﻿@using RestaurantBooking.UI.Models;
+@model IEnumerable<Promotion>;
+
+<h1>Promotions</h1>
+
+
+<a asp-action="Create" class="btn btn-primary">Add a Promotion</a>
+<table>
+    <tr>
+        <td>Promotion ID</td>
+        <td>Title</td>
+        <td>Description</td>
+        <td>Discount Percentage</td>
+        <td>Start Date</td>
+        <td>EndDate</td>
+        <td>Update</td>
+        <td>Delete</td>
+    </tr>
+
+    <tbody>
+        @foreach (var Promotions in Model)
+        {
+            <tr>
+                <td>@Promotions.Id</td>
+                <td>@Promotions.Title</td>
+                <td>@Promotions.Description</td>
+                <td>@Promotions.DiscountPercentage</td>
+                <td>@Promotions.StartDate</td>
+                <td>@Promotions.EndDate</td>
+                <td><a asp-action="Update" asp-route-ID="@Promotions.Id">Update</a></td>
+                <td><a asp-action="Delete" asp-route-ID="@Promotions.Id">Delete</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
