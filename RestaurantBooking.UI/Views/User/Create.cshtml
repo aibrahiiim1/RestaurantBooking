@@ -1,0 +1,24 @@
+﻿@using RestaurantBooking.UI.Models;
+@model User;
+
+<h1>Adding a User</h1>
+
+
+<form method="post" asp-action="Create"> 
+        <label>Email</label>
+        <input asp-for="Email" />
+        
+        <label>Password</label>
+        <input asp-for="PasswordHash" />
+        
+        <label>Fullname</label>
+        <input asp-for="FullName" />
+        
+        <label>Restaurant ID</label>
+        <input asp-for="RestaurantId" />
+        
+        <label>Role</label>
+        <select asp-for="RoleId" asp-items="ViewBag.Roles as SelectList">Select User Role</select>
+        
+        <button typeof="submit">Save</button>
+</form>
