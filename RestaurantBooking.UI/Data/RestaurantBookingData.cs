@@ -12,7 +12,7 @@ namespace RestaurantBooking.UI.Data
         public DbSet<Attachment> Attachments { get; set; }
         public DbSet<Cuisine> Cuisines { get; set; }
         public DbSet<Customer> Customers { get; set; }
-        public DbSet<CustomerNote> CustomerNotes { get; set; }
+        public DbSet<CustomerAllergy> CustomerNotes { get; set; }
         public DbSet<Log> Logs { get; set; }
         public DbSet<OpeningTime> OpenTimes { get; set; }
         public DbSet<Principal> Principals { get; set; }

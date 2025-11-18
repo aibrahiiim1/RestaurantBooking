@@ -1,0 +1,52 @@
+﻿@model RestaurantBooking.UI.Models.VM.ReservationsViewModel
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Reservation</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Reservation.CustomerId" class="control-label"></label>
+                <select asp-for="Reservation.CustomerId" class="form-control" asp-items="ViewBag.CustomerId"></select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.StartTime" class="control-label"></label>
+                <input asp-for="Reservation.StartTime" class="form-control" />
+                <span asp-validation-for="Reservation.StartTime" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.NumberOfGuests" class="control-label"></label>
+                <input asp-for="Reservation.NumberOfGuests" class="form-control" />
+                <span asp-validation-for="Reservation.NumberOfGuests" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.PromotionsId" class="control-label"></label>
+                <input asp-for="Reservation.PromotionsId" class="form-control" />
+                <span asp-validation-for="Reservation.PromotionsId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.ReservationNote" class="control-label"></label>
+                <input asp-for="Reservation.ReservationNote" class="form-control" />
+                <span asp-validation-for="Reservation.ReservationNote" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -20,7 +20,7 @@ namespace RestaurantBooking.UI.Controllers
         public async Task<IActionResult> Get()
         {
             //cuisine is null ERROR
-            var model = await _context.Restaurants.OrderBy(c => c.Id).ToListAsync();
+            var model = await _context.Restaurants.Include(x=>x.Cuisine).OrderBy(c => c.Id).ToListAsync();
             return View(model);
         }
     }
